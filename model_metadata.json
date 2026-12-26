@@ -1,0 +1,87 @@
+{
+  "model_name": "DecisionTreeClassifier",
+  "project": "Project 05 \u2014 Titanic Survival Interactive ML Web App",
+  "features": [
+    "pclass",
+    "sex",
+    "age",
+    "fare"
+  ],
+  "target": "survived",
+  "sex_encoding": {
+    "male": 0,
+    "female": 1
+  },
+  "hyperparameters": {
+    "max_depth": 4,
+    "random_state": 42,
+    "actual_depth": 4,
+    "n_leaves": 15
+  },
+  "dataset": {
+    "name": "Titanic Passenger Dataset (1912)",
+    "total_rows": 891,
+    "train_rows": 712,
+    "test_rows": 179,
+    "overall_survival_rate": 0.3838,
+    "missing_age_count": 177,
+    "train_age_median": 28.5,
+    "train_fare_median": 14.45,
+    "age_min": 0.42,
+    "age_max": 80.0,
+    "fare_min": 0.0,
+    "fare_max": 512.33,
+    "median_fare_by_class": {
+      "1": 60.29,
+      "2": 14.25,
+      "3": 8.05
+    }
+  },
+  "metrics": {
+    "baseline": {
+      "train_accuracy": 0.6166,
+      "test_accuracy": 0.6145,
+      "mse_hard": 0.3855,
+      "mse_prob": 0.3855,
+      "survived_recall": 0.0
+    },
+    "decision_tree": {
+      "train_accuracy": 0.8315,
+      "test_accuracy": 0.7765,
+      "cv_mean": 0.8132,
+      "cv_std": 0.0179,
+      "mse_hard": 0.2235,
+      "mse_prob": 0.1542,
+      "precision": 0.8718,
+      "recall": 0.4928,
+      "f1": 0.6296,
+      "confusion_matrix": {
+        "tn": 105,
+        "fp": 5,
+        "fn": 35,
+        "tp": 34
+      }
+    },
+    "unconstrained_tree": {
+      "depth": 23,
+      "n_leaves": 167,
+      "train_accuracy": 0.9817,
+      "test_accuracy": 0.7989,
+      "mse_hard": 0.2011,
+      "mse_prob": 0.2,
+      "survived_recall": 0.7246
+    }
+  },
+  "feature_importances": {
+    "pclass": 0.2082,
+    "sex": 0.5986,
+    "age": 0.0944,
+    "fare": 0.0988
+  },
+  "versions": {
+    "scikit_learn": "1.10.0",
+    "joblib": "1.6.0",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}
