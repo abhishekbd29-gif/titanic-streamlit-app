@@ -1,0 +1,22 @@
+Project 05: Streamlit Interactive ML Web App — Titanic Survival Predictor
+
+Overview:
+Wrapped my trained Project 04 Scikit-Learn DecisionTreeClassifier (max_depth=4, random_state=42) into a responsive, interactive Streamlit web application with real-time slider predictions, cached model loading, per-prediction decision-path explanations, what-if comparisons, and graceful error handling.
+
+What was built:
+- app.py: Interactive Streamlit interface featuring ticket class selector, sex radio button, age slider (0.5–80.0 yrs), fare slider (£0.00–£512.33), 4 quick sample profile buttons, live prediction toggle + explicit Predict Survival button, st.metric survival probability output with delta vs historical average (38.4%), progress bar, and educational disclaimer caption.
+- train_and_save.py: Reproducible training script reproducing the exact Project 04 leak-free 80/20 stratified split (training-median age imputation = 28.5 yrs) and exporting model.joblib and model_metadata.json.
+- model.joblib: Saved DecisionTreeClassifier loaded once with @st.cache_resource and joblib.load.
+- requirements.txt: Pinned dependencies (streamlit, scikit-learn, pandas, numpy, joblib, altair).
+- Explainability & Honesty tabs: Step-by-step Decision Path trace, What-If scenario comparison table, Altair Gini feature importance chart, Project 04 hold-out metrics table (Baseline 61.45% vs Decision Tree 77.65% vs Unconstrained 79.89% overfit), confusion matrix (TN=105, FP=5, FN=35, TP=34), and honest limitations.
+- Robust error handling: Friendly messages for missing/corrupt model files, schema mismatches, and invalid/out-of-range inputs instead of error traces.
+
+Checklist status:
+- [x] Model loads from a saved file (model.joblib)
+- [x] Inputs have sensible limits grounded in dataset min/max/medians
+- [x] Prediction shown clearly with metric and educational caption
+- [x] Missing files and bad inputs show friendly messages
+- [x] requirements.txt lists every package (pinned)
+- [x] GitHub repository published: https://github.com/abhishekbd29-gif/titanic-streamlit-app
+- [ ] Live Streamlit Community Cloud app URL: (deploy in 1 minute from https://share.streamlit.io using main file path: app.py)
+- [ ] Prediction screenshot attached (run locally at http://localhost:8501 or from your deployed link)
